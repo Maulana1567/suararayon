@@ -58,6 +58,13 @@ select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10p
 .bso .lv::before{border-left:2px dashed var(--pri)}
 .bso .nd{border:2px dashed var(--pri);border-bottom:2px dashed var(--pri)}
 .tt{display:block;font-weight:700}.pp{display:flex;align-items:center;gap:8px;text-align:left;margin-top:8px}.pp img,.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}.av{display:grid;place-items:center;background:var(--acc);color:#1b1b1b;font-weight:700}.pp small{display:block;font-weight:400;opacity:.75;font-size:12px}.pp b{font-size:14px;font-weight:600}.pp .x{margin-left:auto;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer;font-size:12px;text-decoration:underline}
+.th{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px}.th.ai{aspect-ratio:auto;max-height:420px;margin:0 0 18px}
+@keyframes vin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.view.on{animation:vin .5s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.nw,.btn,.nd{transition:transform .2s ease,box-shadow .2s ease,border-color .2s}.nw:hover,.nd:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(10,61,145,.15)}.btn:hover{transform:translateY(-2px)}
+header{transition:box-shadow .25s}header.sc{box-shadow:0 4px 18px rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.rv{opacity:1;transform:none;transition:none}.nw:hover,.nd:hover,.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -120,6 +127,7 @@ select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10p
 <input id="k_asal" placeholder="Asal Komisariat / Rayon" maxlength="100">
 <input id="k_judul" placeholder="Judul tulisan" maxlength="150">
 <select id="k_rubrik"></select>
+<label class="note" for="k_img" style="display:block;margin:0 0 4px">Gambar pendukung (opsional, JPG/PNG/WebP, maks 3 MB)</label><input id="k_img" type="file" accept="image/jpeg,image/png,image/webp">
 <textarea id="k_isi" rows="12" placeholder="Isi tulisan (pisahkan paragraf dengan baris kosong)"></textarea>
 <input id="k_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <button class="btn" id="k_send">Kirim untuk Dikurasi</button>
@@ -141,11 +149,9 @@ select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10p
 <textarea id="ms" rows="4" placeholder="Pesan Anda"></textarea>
 <button class="btn" id="send">Kirim via WhatsApp</button>
 </div>
-<div class="card">
-<h3>Sekretariat</h3>
-<p>[Alamat sekretariat rayon]<br>Email: [email@contoh.id]<br>WhatsApp: [08xx-xxxx-xxxx]<br>Instagram: [@pmii_rayon_pbsi]</p>
+<div class="card" id="kinfo"><p class="note">Memuat…</p></div>
 </div>
-</div>
+<div id="kadm"></div>
 </section>
 </main>
 <footer>© 2026 PMII Rayon PBSI · <a href="#kurasi" style="color:inherit">Masuk Kurator</a></footer>
@@ -157,25 +163,31 @@ var sb=supabase.createClient(SB_URL,SB_KEY),$=function(i){return document.getEle
 var RUB=["Isu Pendidikan","Hukum","Ke-PMII-an","Sastra","Cipta Karya","Seputar KOPRI"],cur="Semua";
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function tgl(d){return d?new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"-"}
-function card(n){return '<a class="card nw" href="#baca-'+esc(n.slug)+'"><span class="tag">'+esc(n.rubrik)+'</span><h3>'+esc(n.judul)+'</h3><p>'+esc(n.ringkasan)+'</p><p class="meta">'+esc(n.nama_penulis)+' · '+tgl(n.published_at)+'</p></a>'}
+function wimg(n,c){return n.gambar_path?'<img class="'+(c||"th")+'" loading="lazy" src="'+ea(sb.storage.from("warta").getPublicUrl(n.gambar_path).data.publicUrl)+'" alt="">':""}
+function card(n){return '<a class="card nw" href="#baca-'+esc(n.slug)+'">'+wimg(n)+'<span class="tag">'+esc(n.rubrik)+'</span><h3>'+esc(n.judul)+'</h3><p>'+esc(n.ringkasan)+'</p><p class="meta">'+esc(n.nama_penulis)+' · '+tgl(n.published_at)+'</p></a>'}
 function list(el,f,lim){el.innerHTML='<p class="note">Memuat…</p>';
-var q=sb.from("warta").select("slug,judul,ringkasan,rubrik,nama_penulis,published_at").eq("status","terbit").order("published_at",{ascending:false});
+var q=sb.from("warta").select("slug,judul,ringkasan,rubrik,nama_penulis,published_at,gambar_path").eq("status","terbit").order("published_at",{ascending:false});
 if(f&&f!="Semua")q=q.eq("rubrik",f);if(lim)q=q.limit(lim);
 q.then(function(r){el.innerHTML=r.error?'<p class="note">Gagal memuat warta.</p>':(r.data.length?r.data.map(card).join(""):'<p class="note">Belum ada tulisan terbit.</p>')})}
 function warta(){$("chips").innerHTML=["Semua"].concat(RUB).map(function(c){return '<button class="'+(c==cur?"on":"")+'" data-c="'+c+'">'+c+'</button>'}).join("");list($("news"),cur)}
 $("chips").addEventListener("click",function(e){var c=e.target.getAttribute("data-c");if(c){cur=c;warta()}});
 $("k_rubrik").innerHTML='<option value="">Pilih rubrik…</option>'+RUB.map(function(r){return '<option>'+r+'</option>'}).join("");
-$("k_send").onclick=function(){var m=$("k_msg"),v={nama_penulis:$("k_nama").value.trim(),asal:$("k_asal").value.trim(),judul:$("k_judul").value.trim(),rubrik:$("k_rubrik").value,isi:$("k_isi").value.trim()};
+$("k_send").onclick=function(){var m=$("k_msg"),f=$("k_img").files[0],v={nama_penulis:$("k_nama").value.trim(),asal:$("k_asal").value.trim(),judul:$("k_judul").value.trim(),rubrik:$("k_rubrik").value,isi:$("k_isi").value.trim()};
 if($("k_hp").value)return;
 if(!v.nama_penulis||!v.asal||v.judul.length<5||!v.rubrik||v.isi.length<100){m.textContent="Lengkapi semua kolom. Isi tulisan minimal 100 karakter.";return}
+if(f&&f.size>3145728){m.textContent="Gambar maksimal 3 MB.";return}
+if(f&&["image/jpeg","image/png","image/webp"].indexOf(f.type)<0){m.textContent="Gambar harus JPG, PNG, atau WebP.";return}
 $("k_send").disabled=true;m.textContent="Mengirim…";
-sb.from("warta").insert(v).then(function(r){$("k_send").disabled=false;
+function save(){sb.from("warta").insert(v).then(function(r){$("k_send").disabled=false;
 if(r.error){m.textContent="Gagal mengirim. Coba lagi nanti.";return}
-m.textContent="Terima kasih! Tulisanmu masuk antrean kurasi.";["k_nama","k_asal","k_judul","k_isi"].forEach(function(i){$(i).value=""})})};
+m.textContent="Terima kasih! Tulisanmu masuk antrean kurasi.";["k_nama","k_asal","k_judul","k_isi","k_img"].forEach(function(i){$(i).value=""})})}
+if(!f)return save();
+v.gambar_path=Date.now()+"-"+Math.random().toString(36).slice(2,10)+"."+f.type.split("/")[1];
+sb.storage.from("warta").upload(v.gambar_path,f,{contentType:f.type}).then(function(u){if(u.error){$("k_send").disabled=false;m.textContent="Gagal mengunggah gambar.";return}save()})};
 function art(slug){var a=$("art");a.innerHTML='<p class="note">Memuat…</p>';
 sb.from("warta").select("*").eq("slug",slug).maybeSingle().then(function(r){var n=r.data;
 if(!n){a.innerHTML="<h2>Tulisan tidak ditemukan</h2>";return}
-a.innerHTML=(n.status!="terbit"?'<p class="tag">Pratinjau kurator · '+esc(n.status)+'</p><br>':"")+'<span class="tag">'+esc(n.rubrik)+'</span><h1>'+esc(n.judul)+'</h1><p class="meta">Oleh '+esc(n.nama_penulis)+' ('+esc(n.asal)+') · '+tgl(n.published_at||n.created_at)+'</p>'+
+a.innerHTML=(n.status!="terbit"?'<p class="tag">Pratinjau kurator · '+esc(n.status)+'</p><br>':"")+'<span class="tag">'+esc(n.rubrik)+'</span><h1>'+esc(n.judul)+'</h1><p class="meta">Oleh '+esc(n.nama_penulis)+' ('+esc(n.asal)+') · '+tgl(n.published_at||n.created_at)+'</p>'+wimg(n,"th ai")+
 n.isi.split(/\n\s*\n/).map(function(p){return "<p>"+esc(p).replace(/\n/g,"<br>")+"</p>"}).join("");document.title=n.judul+" · PMII Rayon PBSI"})}
 var kst="pending";
 function kurasi(){var k=$("kur");sb.auth.getSession().then(function(s){
@@ -186,12 +198,12 @@ if(!r.data){k.innerHTML='<p>Akun ini belum terdaftar sebagai kurator.</p><button
 k.innerHTML='<div class="chips">'+["pending","terbit","ditolak"].map(function(s){return '<button class="'+(s==kst?"on":"")+'" data-s="'+s+'">'+s+'</button>'}).join("")+'<button id="out">Keluar</button></div><div id="kl"></div>';
 $("out").onclick=out;
 sb.from("warta").select("*").eq("status",kst).order("created_at",{ascending:false}).then(function(r){
-$("kl").innerHTML=r.data.length?r.data.map(function(n){return '<div class="card" style="margin-bottom:12px"><span class="tag">'+esc(n.rubrik)+'</span><h3>'+esc(n.judul)+'</h3><p class="meta">'+esc(n.nama_penulis)+' · '+esc(n.asal)+' · '+tgl(n.created_at)+'</p><p><a href="#baca-'+esc(n.slug)+'">Buka pratinjau</a></p><div class="chips" data-id="'+n.id+'"><button data-a="terbit">Terbitkan</button><button data-a="ditolak">Tolak</button><button data-a="hapus">Hapus</button></div></div>'}).join(""):'<p class="note">Tidak ada tulisan.</p>'})})})}
+$("kl").innerHTML=r.data.length?r.data.map(function(n){return '<div class="card" style="margin-bottom:12px"><span class="tag">'+esc(n.rubrik)+'</span><h3>'+esc(n.judul)+'</h3><p class="meta">'+esc(n.nama_penulis)+' · '+esc(n.asal)+' · '+tgl(n.created_at)+'</p><p><a href="#baca-'+esc(n.slug)+'">Buka pratinjau</a></p><div class="chips" data-id="'+n.id+'" data-g="'+ea(n.gambar_path||"")+'"><button data-a="terbit">Terbitkan</button><button data-a="ditolak">Tolak</button><button data-a="hapus">Hapus</button></div></div>'}).join(""):'<p class="note">Tidak ada tulisan.</p>'})})})}
 function out(){sb.auth.signOut().then(kurasi)}
 $("kur").addEventListener("click",function(e){var t=e.target,s=t.getAttribute("data-s"),a=t.getAttribute("data-a");
 if(s){kst=s;kurasi();return}
 if(!a)return;var id=t.parentNode.getAttribute("data-id");
-if(a=="hapus"){if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin hapus?";return}sb.from("warta").delete().eq("id",id).then(kurasi)}
+if(a=="hapus"){if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin hapus?";return}var g=t.parentNode.getAttribute("data-g");sb.from("warta").delete().eq("id",id).then(function(){if(g)sb.storage.from("warta").remove([g]);kurasi()})}
 else sb.from("warta").update({status:a}).eq("id",id).then(kurasi)});
 function ea(t){return esc(t).replace(/"/g,"&quot;")}
 function isKur(cb){sb.auth.getSession().then(function(s){if(!s.data.session)return cb(false);sb.from("kurator").select("user_id").maybeSingle().then(function(r){cb(!!r.data)})})}
@@ -237,14 +249,30 @@ sb.storage.from("pengurus").upload(row.foto_path,f,{contentType:f.type}).then(fu
 $("tree").addEventListener("click",function(e){var t=e.target,id=t.getAttribute("data-pd");if(!id)return;
 if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin?";return}
 var path=t.getAttribute("data-p");sb.from("pengurus").delete().eq("id",id).then(function(){if(path)sb.storage.from("pengurus").remove([path]);pengurus()})});
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.classList.remove("rv","in");t.style.transitionDelay=""},1100)}})},{threshold:.1}):null;
+function rv(){if(!io)return;document.querySelectorAll("main .card,main .gal figure,main .nd,main .art,main h2,main .chips").forEach(function(el){if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add("rv");el.style.transitionDelay=Math.min(Array.prototype.indexOf.call(el.parentNode.children,el),8)*70+"ms";io.observe(el)})}
+new MutationObserver(rv).observe(document.querySelector("main"),{childList:true,subtree:true});rv();
+window.addEventListener("scroll",function(){document.querySelector("header").classList.toggle("sc",window.scrollY>8)},{passive:true});
+var KEYS=["alamat","email","wa","ig"],kon={},kflash="";
+function waNum(v){var d=(v||"").replace(/\D/g,"");return d.charAt(0)=="0"?"62"+d.slice(1):d}
+function kontak(){isKur(function(k){sb.from("pengaturan").select("kunci,nilai").then(function(r){
+kon={};(r.data||[]).forEach(function(x){kon[x.kunci]=x.nilai||""});
+var wa=waNum(kon.wa),ig=(kon.ig||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");
+function row(l,t,h){return '<p style="margin:0 0 10px;white-space:pre-line"><span class="role">'+l+'</span><br>'+(t?(h?'<a href="'+ea(h)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t)):'<span class="note">Belum diisi</span>')+'</p>'}
+$("kinfo").innerHTML='<h3>Sekretariat</h3>'+row("Alamat",kon.alamat,"")+row("Email",kon.email,kon.email?"mailto:"+kon.email:"")+row("WhatsApp",kon.wa,wa?"https://wa.me/"+wa:"")+row("Instagram",ig?"@"+ig:"",ig?"https://www.instagram.com/"+ig:"");
+$("kadm").innerHTML=k?'<div class="card" style="margin-top:16px;max-width:520px"><h3>Ubah Kontak</h3><textarea id="c_alamat" rows="3" maxlength="300" placeholder="Alamat sekretariat"></textarea><input id="c_email" maxlength="120" placeholder="Email"><input id="c_wa" maxlength="30" placeholder="Nomor WhatsApp, contoh 083106788619"><input id="c_ig" maxlength="60" placeholder="Instagram, contoh @pmii_rayon_pbsi"><button class="btn" id="c_b">Simpan</button><p id="c_m" class="note"></p></div>':"";
+if(!k)return;KEYS.forEach(function(x){$("c_"+x).value=kon[x]||""});$("c_m").textContent=kflash;kflash="";
+$("c_b").onclick=function(){$("c_b").disabled=true;
+sb.from("pengaturan").upsert(KEYS.map(function(x){return{kunci:x,nilai:$("c_"+x).value.trim(),updated_at:new Date().toISOString()}}),{onConflict:"kunci"}).then(function(u){
+if(u.error){$("c_b").disabled=false;$("c_m").textContent="Gagal menyimpan.";return}kflash="Tersimpan.";kontak()})}})})}
 var ids=["beranda","tentang","galeri","warta","kirim","kurasi","kontak"];
-$("send").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent("Halo PMII Rayon PBSI, saya "+$("nm").value+". "+$("ms").value),"_blank")};
+$("send").onclick=function(){window.open("https://wa.me/"+waNum(kon.wa)+"?text="+encodeURIComponent("Halo PMII Rayon PBSI, saya "+$("nm").value+". "+$("ms").value),"_blank")};
 function route(){var h=(location.hash||"#beranda").slice(1),v=h;
 if(h.indexOf("baca-")==0){v="baca";art(h.slice(5))}else if(ids.indexOf(h)<0)v=h="beranda";
 ["beranda","tentang","galeri","warta","baca","kirim","kurasi","kontak"].forEach(function(i){$(i).classList.toggle("on",i==v)});
 var nv=(v=="baca"||v=="kirim")?"warta":v;
 document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+nv)});
-if(v=="beranda")list($("homeNews"),"Semua",3);if(v=="warta")warta();if(v=="galeri")galeri();if(v=="tentang")pengurus();if(v=="kurasi")kurasi();window.scrollTo(0,0)}
+if(v=="beranda")list($("homeNews"),"Semua",3);if(v=="warta")warta();if(v=="galeri")galeri();if(v=="tentang")pengurus();if(v=="kontak")kontak();if(v=="kurasi")kurasi();window.scrollTo({top:0,behavior:"instant"})}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
