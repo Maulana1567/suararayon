@@ -75,8 +75,8 @@ header{transition:box-shadow .25s}header.sc{box-shadow:0 4px 18px rgba(0,0,0,.12
 @media (max-width:980px){.rd{grid-template-columns:1fr}.sb{position:static}.rd .art{order:-1}}
 .bd{color:var(--tx)!important;font-size:16px!important}.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top}.tb th{color:var(--pri)}.tb td:first-child{font-weight:700;white-space:nowrap}
 ol.nm.bd li{color:var(--tx);margin-bottom:8px}
-#tentang .card p,#tentang .nm li,#tentang .tb td{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
-#tentang .tb td:first-child{text-align:left;hyphens:none}
+#tentangkami .card p,#tentangkami .nm li,#tentangkami .tb td{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+#tentangkami .tb td:first-child{text-align:left;hyphens:none}
 input.err,textarea.err,select.err{border-color:#d33!important}
 .bl{display:inline-flex;align-items:center;gap:12px;text-align:left;margin:14px 0 0}.bl img,.bl .av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;font-size:20px}.bl small{display:block;color:var(--mut);font-size:12px}.bl b{display:block;font-size:16px}.bl span:not(.av){display:block;color:var(--mut);font-size:14px}
 .wh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
@@ -92,34 +92,71 @@ input.err,textarea.err,select.err{border-color:#d33!important}
 .rk{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--pri)}.ri:hover b{color:var(--pri)}
 h2.bar{border-left:5px solid var(--pri);padding-left:12px;margin:44px 0 14px}
 @media (max-width:820px){.wtp{grid-template-columns:1fr}}
+
+:root{--hdr:rgba(255,255,255,.86);--g1:#0a3d91;--g2:#17a2c8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hdr:rgba(21,30,51,.86)}}
+:root[data-theme="dark"]{--hdr:rgba(21,30,51,.86)}
+body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--hdr);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body::before{background:var(--hdr)}
+.brand{color:var(--pri);font-size:19px}.logo{width:40px;height:40px}
+nav a{padding:8px 18px;border-radius:12px;color:var(--tx);font-size:14.5px}
+nav a.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 4px 14px rgba(10,61,145,.3)}
+nav a:hover:not(.on){background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri)}
+main{max-width:none;padding:0 0 40px}
+.w{max-width:1200px;margin:auto;padding:34px 18px}
+.hero2{min-height:68vh;display:grid;place-items:center;text-align:center;color:#fff;padding:70px 18px;background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.2),transparent 45%),radial-gradient(circle at 86% 82%,rgba(242,183,5,.28),transparent 42%),linear-gradient(135deg,var(--g1),#1478c9 55%,var(--g2))}
+.hero2 .hl{width:92px;height:92px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.hero2 h1{font-size:clamp(30px,6vw,56px);line-height:1.15;font-weight:800;margin:0 0 14px}
+.hero2 p{max-width:640px;margin:0 auto 8px;font-size:clamp(15px,2.4vw,19px);opacity:.95}.hero2 .mt{font-style:italic;font-weight:600;color:#ffe082;margin-bottom:26px}
+.hb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn.o{background:transparent;color:#fff;border:2px solid #fff}.btn.o:hover{background:rgba(255,255,255,.15)}
+.phero{text-align:center;color:#fff;padding:58px 18px 52px;background:radial-gradient(circle at 15% 30%,rgba(255,255,255,.18),transparent 45%),linear-gradient(135deg,var(--g1),#1478c9 60%,var(--g2))}
+.phero h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin:0 0 8px}.phero p{margin:0;opacity:.92}
+#beranda h2{text-align:center;font-size:clamp(22px,3.4vw,30px);font-weight:700;margin:56px 0 24px}
+#beranda h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--acc);margin:10px auto 0}
+#beranda .w>h2:first-child{margin-top:20px}
+.card{border-radius:16px;box-shadow:0 6px 24px rgba(10,61,145,.07)}
+.pill{display:inline-block;margin-top:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:7px 16px;border-radius:99px;font-size:13px;font-weight:600}
+.wh{justify-content:flex-end;margin-bottom:22px}
+.nd{box-shadow:0 6px 20px rgba(10,61,145,.08)}
+.gal figure{box-shadow:0 6px 24px rgba(10,61,145,.08)}
+footer{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-top:0;text-align:left;padding:42px 18px 22px;margin-top:20px}
+.fg{max-width:1200px;margin:auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fc{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fc h4{margin:0 0 10px;font-size:17px}.fc p{margin:0 0 6px;font-size:14px;opacity:.95}.fc a{color:#fff}
+.fb{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}.fb img{width:36px;height:36px;object-fit:contain}
+.cp{text-align:center;margin:24px 0 0;font-size:13px;opacity:.9}.cp a{color:#fff}
+.hero2{background:linear-gradient(135deg,rgba(10,61,145,.84),rgba(20,120,201,.7) 55%,rgba(23,162,200,.66)),url(banner.jpg) center 38%/cover no-repeat}
+.phero{background:linear-gradient(135deg,rgba(10,61,145,.86),rgba(20,120,201,.74) 60%,rgba(23,162,200,.7)),url(banner.jpg) center 38%/cover no-repeat}
+html{scroll-padding-top:84px}
+body::before{display:none}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 0;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;transition:padding .35s ease,background .35s ease,box-shadow .35s ease}
+header .bar{max-width:1200px;margin:auto;padding:8px 14px 8px 18px;border-radius:18px;background:var(--hdr);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(10,61,145,.2);transition:border-radius .35s ease,box-shadow .35s ease,background .35s ease}
+header.sc{padding:env(safe-area-inset-top,0px) 0 0;background:var(--surf);box-shadow:0 2px 14px rgba(0,0,0,.1)}
+header.sc .bar{border-radius:0;box-shadow:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero2{padding-top:130px}
+.phero{padding-top:128px}
+#baca .w{padding-top:112px}
+#tentangkami{scroll-margin-top:84px}
+@media (max-width:700px){.phero{padding-top:150px}.hero2{padding-top:150px}#baca .w{padding-top:140px}}
+@media (max-width:700px){header .bar{padding:8px 10px 8px 14px}nav{margin-left:0;width:100%;justify-content:space-between;gap:0}nav a{padding:7px 9px;font-size:13px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 </head>
 <body>
 <header><div class="bar">
-<a class="brand" href="#beranda"><img class="logo" src="logo.png" alt="Logo PMII">Rayon PBSI</a>
-<nav id="nav">
-<a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#galeri">Galeri</a><a href="#warta">Warta</a><a href="#kontak">Kontak</a>
-</nav></div></header>
+<a class="brand" href="#beranda"><img class="logo" src="logo.png" alt="Logo PMII">PMII Rayon PBSI</a>
+<nav id="nav"><a href="#beranda">Beranda</a><a href="#struktur">Struktur</a><a href="#galeri">Galeri</a><a href="#warta">Warta</a><a href="#kontak">Kontak</a></nav></div></header>
 
 <main>
-<section class="view" id="beranda">
-<div class="hero">
-<h1>Pergerakan Mahasiswa Islam Indonesia<br>Rayon PBSI</h1>
-<p>Wadah kaderisasi, gerakan, dan literasi mahasiswa Pendidikan Bahasa dan Sastra Indonesia berlandaskan Ahlussunnah wal Jamaah.</p>
-<a class="btn" href="#tentang">Kenali Kami</a>
-</div>
-<h2>Pilar Gerakan</h2>
+<section class="view" id="beranda"><div class="hero2"><div><img class="hl" src="logo.png" alt="Logo PMII"><h1>Selamat Datang di PMII Rayon PBSI</h1><p>Ruang tumbuh bagi kader dalam berkarya, peduli pada sosial, dan berdedikasi pada pendidikan.</p><p class="mt">Dzikir, Fikir, dan Amal Soleh</p><div class="hb"><a class="btn" href="#tentang">Pelajari Lebih Lanjut</a><a class="btn o" href="#galeri">Lihat Galeri</a></div></div></div><div class="w"><h2>Pilar Gerakan</h2>
 <div class="grid">
 <div class="card"><h3>Keilmuan</h3><p>Diskusi, kajian, dan budaya literasi bahasa dan sastra.</p></div>
 <div class="card"><h3>Kaderisasi</h3><p>Pembinaan anggota baru hingga kader yang matang dan bertanggung jawab.</p></div>
 <div class="card"><h3>Pengabdian</h3><p>Kontribusi nyata bagi kampus, masyarakat, dan bangsa.</p></div>
 </div>
-<h2>Warta Terbaru</h2>
-<div class="grid" id="homeNews"></div>
-</section>
-
-<section class="view" id="tentang">
-<h2 style="margin-top:0">Tentang Kami</h2>
+<div id="tentangkami">
+<h2>Tentang Kami</h2>
 <div class="card"><p class="bd">Pergerakan Mahasiswa Islam Indonesia (PMII) Rayon Pendidikan Bahasa dan Sastra Indonesia (PBSI) adalah basis kaderisasi tingkat jurusan di lingkungan Fakultas Ilmu Tarbiyah dan Keguruan (FITK), UIN Syarif Hidayatullah Jakarta. Sebagai ujung tombak organisasi di level program studi, rayon ini mengawal dinamika intelektual, advokasi mahasiswa, dan pembentukan karakter kader yang berhaluan Islam Ahlussunnah wal Jama'ah (Aswaja).</p></div>
 
 <h2>Sejarah Singkat</h2>
@@ -149,28 +186,31 @@ h2.bar{border-left:5px solid var(--pri);padding-left:12px;margin:44px 0 14px}
 </ol></div>
 </div>
 
-<h2>Struktur Pengurus</h2><p class="meta" style="margin-top:-6px">Masa Khidmat 2026-2027 · Komisariat Fakultas Ilmu Tarbiyah dan Keguruan · Cabang Ciputat</p><div class="tree" id="tree"><p class="note">Memuat…</p></div>
-<div id="pgadm"></div>
-</section>
+</div><h2>Warta Terbaru</h2>
+<div class="grid" id="homeNews"></div></div></section>
 
-<section class="view" id="galeri">
-<h2 style="margin-top:0">Galeri</h2>
+<section class="view" id="struktur"><div class="phero"><h1>Struktur Organisasi</h1><p>Pengurus PMII Rayon PBSI Masa Khidmat 2026-2027</p></div><div class="w"><div class="tree" id="tree"><p class="note">Memuat…</p></div>
+<div id="pgadm"></div>
+</div></section>
+
+<section class="view" id="galeri"><div class="phero"><h1>Galeri Kegiatan</h1><p>Dokumentasi kegiatan PMII Rayon PBSI</p></div><div class="w">
+
 <div id="galadm"></div>
 <div class="gal" id="gal"></div>
-</section>
+</div></section>
 
-<section class="view" id="warta">
-<div class="wh"><h2 style="margin:0">Warta</h2><a class="btn" href="#kirim">Kirim Tulisan</a></div>
+<section class="view" id="warta"><div class="phero"><h1>Warta</h1><p>Tulisan dan kabar dari kader dan mahasiswa</p></div><div class="w">
+<div class="wh"><a class="btn" href="#kirim">Kirim Tulisan</a></div>
 <div id="wtop"></div>
 <h2 class="bar">Berita Terkini</h2>
 <div class="chips" id="chips"></div>
 <div class="grid" id="news"></div>
-</section>
+</div></section>
 
-<section class="view" id="baca"><p><a href="#warta">Kembali ke Warta</a></p><div class="rd"><aside id="sl" class="sb"></aside><article id="art" class="art"></article><aside id="sr" class="sb"></aside></div></section>
+<section class="view" id="baca"><div class="w"><p><a href="#warta">Kembali ke Warta</a></p><div class="rd"><aside id="sl" class="sb"></aside><article id="art" class="art"></article><aside id="sr" class="sb"></aside></div></div></section>
 
-<section class="view" id="kirim">
-<h2 style="margin-top:0">Kirim Tulisan</h2>
+<section class="view" id="kirim"><div class="phero"><h1>Kirim Tulisan</h1><p>Terbuka untuk siapa saja, tanpa akun</p></div><div class="w">
+
 <p style="color:var(--mut)">Terbuka untuk siapa saja, tanpa akun. Semua kolom wajib diisi. Tulisan akan dikurasi tim redaksi sebelum terbit.</p>
 <div class="card">
 <input id="k_nama" placeholder="Nama *" maxlength="80">
@@ -184,15 +224,15 @@ h2.bar{border-left:5px solid var(--pri);padding-left:12px;margin:44px 0 14px}
 <button class="btn" id="k_send">Kirim untuk Dikurasi</button>
 <p id="k_msg" class="note"></p>
 </div>
-</section>
+</div></section>
 
-<section class="view" id="kurasi">
-<h2 style="margin-top:0">Ruang Kurasi</h2>
+<section class="view" id="kurasi"><div class="phero"><h1>Ruang Kurasi</h1><p>Khusus tim kurasi</p></div><div class="w">
+
 <div id="kur"></div>
-</section>
+</div></section>
 
-<section class="view" id="kontak">
-<h2 style="margin-top:0">Kontak</h2>
+<section class="view" id="kontak"><div class="phero"><h1>Kontak</h1><p>Hubungi sekretariat PMII Rayon PBSI</p></div><div class="w">
+
 <div class="grid">
 <div class="card">
 <h3>Kirim Pesan</h3>
@@ -203,9 +243,9 @@ h2.bar{border-left:5px solid var(--pri);padding-left:12px;margin:44px 0 14px}
 <div class="card" id="kinfo"><p class="note">Memuat…</p></div>
 </div>
 <div id="kadm"></div>
-</section>
+</div></section>
 </main>
-<footer>© 2026 PMII Rayon PBSI · <a href="#kurasi" style="color:inherit">Masuk Kurator</a></footer>
+<footer><div class="fg"><div class="fc"><div class="fb"><img src="logo.png" alt="">PMII Rayon PBSI</div><p>Pergerakan Mahasiswa Islam Indonesia Rayon Pendidikan Bahasa dan Sastra Indonesia, Komisariat FITK, Cabang Ciputat.</p></div><div class="fc"><h4>Kontak</h4><div id="fk"></div></div><div class="fc"><h4>Ikuti Kami</h4><div id="fi"></div></div></div><p class="cp">&copy; 2026 PMII Rayon PBSI &middot; <a href="#kurasi">Masuk Kurator</a></p></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -215,7 +255,7 @@ var RUB=["Isu Pendidikan","Hukum","Ke-PMII-an","Sastra","Cipta Karya","Seputar K
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function tgl(d){return d?new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"-"}
 function wimg(n,c){return n.gambar_path?'<img class="'+(c||"th")+'" loading="lazy" src="'+ea(sb.storage.from("warta").getPublicUrl(n.gambar_path).data.publicUrl)+'" alt="">':""}
-function card(n){return '<a class="card nw" href="#baca-'+esc(n.slug)+'">'+wimg(n)+'<span class="tag">'+esc(n.rubrik)+'</span><h3>'+esc(n.judul)+'</h3><p>'+esc(n.ringkasan)+'</p><p class="meta">'+esc(n.nama_penulis)+' · '+tgl(n.published_at)+'</p></a>'}
+function card(n){return '<a class="card nw" href="#baca-'+esc(n.slug)+'">'+wimg(n)+'<span class="tag">'+esc(n.rubrik)+'</span><h3>'+esc(n.judul)+'</h3><p>'+esc(n.ringkasan)+'</p><p class="meta">'+esc(n.nama_penulis)+' · '+tgl(n.published_at)+'</p><span class="pill">Baca Selengkapnya</span></a>'}
 function list(el,f,lim){el.innerHTML='<p class="note">Memuat…</p>';
 var q=sb.from("warta").select("slug,judul,ringkasan,rubrik,nama_penulis,published_at,gambar_path").eq("status","terbit").order("published_at",{ascending:false});
 if(f&&f!="Semua")q=q.eq("rubrik",f);if(lim)q=q.limit(lim);
@@ -334,7 +374,7 @@ window.addEventListener("scroll",function(){document.querySelector("header").cla
 var KEYS=["alamat","email","wa","ig"],kon={},kflash="";
 function waNum(v){var d=(v||"").replace(/\D/g,"");return d.charAt(0)=="0"?"62"+d.slice(1):d}
 function kontak(){isKur(function(k){sb.from("pengaturan").select("kunci,nilai").then(function(r){
-kon={};(r.data||[]).forEach(function(x){kon[x.kunci]=x.nilai||""});
+kon={};(r.data||[]).forEach(function(x){kon[x.kunci]=x.nilai||""});foot();
 var wa=waNum(kon.wa),ig=(kon.ig||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");
 function row(l,t,h){return '<p style="margin:0 0 10px;white-space:pre-line"><span class="role">'+l+'</span><br>'+(t?(h?'<a href="'+ea(h)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t)):'<span class="note">Belum diisi</span>')+'</p>'}
 $("kinfo").innerHTML='<h3>Sekretariat</h3>'+row("Alamat",kon.alamat,"")+row("Email",kon.email,kon.email?"mailto:"+kon.email:"")+row("WhatsApp",kon.wa,wa?"https://wa.me/"+wa:"")+row("Instagram",ig?"@"+ig:"",ig?"https://www.instagram.com/"+ig:"");
@@ -343,14 +383,18 @@ if(!k)return;KEYS.forEach(function(x){$("c_"+x).value=kon[x]||""});$("c_m").text
 $("c_b").onclick=function(){$("c_b").disabled=true;
 sb.from("pengaturan").upsert(KEYS.map(function(x){return{kunci:x,nilai:$("c_"+x).value.trim(),updated_at:new Date().toISOString()}}),{onConflict:"kunci"}).then(function(u){
 if(u.error){$("c_b").disabled=false;$("c_m").textContent="Gagal menyimpan.";return}kflash="Tersimpan.";kontak()})}})})}
-var ids=["beranda","tentang","galeri","warta","kirim","kurasi","kontak"];
+var ids=["beranda","struktur","galeri","warta","kirim","kurasi","kontak"];
 $("send").onclick=function(){window.open("https://wa.me/"+waNum(kon.wa)+"?text="+encodeURIComponent("Halo PMII Rayon PBSI, saya "+$("nm").value+". "+$("ms").value),"_blank")};
 function route(){var h=(location.hash||"#beranda").slice(1),v=h;
-if(h.indexOf("baca-")==0){v="baca";art(h.slice(5))}else if(ids.indexOf(h)<0)v=h="beranda";
-["beranda","tentang","galeri","warta","baca","kirim","kurasi","kontak"].forEach(function(i){$(i).classList.toggle("on",i==v)});
+if(h.indexOf("baca-")==0){v="baca";art(h.slice(5))}else if(h=="tentang"){v=h="beranda";setTimeout(function(){var e=$("tentangkami");if(e)e.scrollIntoView({behavior:"smooth"})},80)}else if(ids.indexOf(h)<0)v=h="beranda";
+["beranda","struktur","galeri","warta","baca","kirim","kurasi","kontak"].forEach(function(i){$(i).classList.toggle("on",i==v)});
 var nv=(v=="baca"||v=="kirim")?"warta":v;
 document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+nv)});
-if(v=="beranda")list($("homeNews"),"Semua",3);if(v!="warta")clearInterval(slt);if(v=="warta")warta();if(v=="galeri")galeri();if(v=="tentang")pengurus();if(v=="kontak")kontak();if(v=="kurasi")kurasi();window.scrollTo({top:0,behavior:"instant"})}
+if(v=="beranda")list($("homeNews"),"Semua",3);if(v!="warta")clearInterval(slt);if(v=="warta")warta();if(v=="galeri")galeri();if(v=="struktur")pengurus();if(v=="kontak")kontak();if(v=="kurasi")kurasi();window.scrollTo({top:0,behavior:"instant"})}
+function foot(){var ig=(kon.ig||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,""),a=[kon.alamat,kon.email,kon.wa].filter(Boolean);
+$("fk").innerHTML=a.length?a.map(function(t){return '<p style="white-space:pre-line">'+esc(t)+'</p>'}).join(""):'<p>Belum diisi.</p>';
+$("fi").innerHTML=ig?'<p><a href="https://www.instagram.com/'+ea(ig)+'" target="_blank" rel="noopener">@'+esc(ig)+'</a></p>':'<p>Belum diisi.</p>'}
+sb.from("pengaturan").select("kunci,nilai").then(function(r){(r.data||[]).forEach(function(x){kon[x.kunci]=x.nilai||""});foot()});
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
