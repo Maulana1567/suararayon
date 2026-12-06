@@ -73,6 +73,11 @@ header{transition:box-shadow .25s}header.sc{box-shadow:0 4px 18px rgba(0,0,0,.12
 .sb{position:sticky;top:84px}.sh{font-size:16px;margin:0 0 12px;padding-bottom:8px;border-bottom:3px solid var(--acc)}
 .si{display:flex;gap:10px;text-decoration:none;color:inherit;padding:10px 0;border-bottom:1px dashed var(--bd)}.si img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}.si b{display:block;font-size:14px;line-height:1.35}.si small{color:var(--mut);font-size:12px}.si:hover b{color:var(--pri)}
 @media (max-width:980px){.rd{grid-template-columns:1fr}.sb{position:static}.rd .art{order:-1}}
+.bd{color:var(--tx)!important;font-size:16px!important}.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top}.tb th{color:var(--pri)}.tb td:first-child{font-weight:700;white-space:nowrap}
+ol.nm.bd li{color:var(--tx);margin-bottom:8px}
+#tentang .card p,#tentang .nm li,#tentang .tb td{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+#tentang .tb td:first-child{text-align:left;hyphens:none}
+input.err,textarea.err,select.err{border-color:#d33!important}
 </style>
 </head>
 <body>
@@ -101,14 +106,35 @@ header{transition:box-shadow .25s}header.sc{box-shadow:0 4px 18px rgba(0,0,0,.12
 
 <section class="view" id="tentang">
 <h2 style="margin-top:0">Tentang Kami</h2>
-<div class="card"><p style="color:var(--tx)">PMII Rayon PBSI adalah unit kaderisasi tingkat rayon di bawah PMII yang beranggotakan mahasiswa Pendidikan Bahasa dan Sastra Indonesia. PMII sendiri berdiri pada 17 April 1960 di Surabaya sebagai organisasi gerakan dan kaderisasi berlandaskan Islam Ahlussunnah wal Jamaah. <em>[Tambahkan sejarah singkat rayon: tahun berdiri, kampus, komisariat.]</em></p></div>
-<h2>Tujuan</h2>
-<div class="card"><p style="color:var(--tx)">Terbentuknya pribadi muslim Indonesia yang bertakwa kepada Allah Swt, berbudi luhur, berilmu, cakap, dan bertanggung jawab dalam mengamalkan ilmunya serta berkomitmen memperjuangkan cita-cita kemerdekaan Indonesia.</p></div>
-<h2>Visi dan Misi</h2>
+<div class="card"><p class="bd">Pergerakan Mahasiswa Islam Indonesia (PMII) Rayon Pendidikan Bahasa dan Sastra Indonesia (PBSI) adalah basis kaderisasi tingkat jurusan di lingkungan Fakultas Ilmu Tarbiyah dan Keguruan (FITK), UIN Syarif Hidayatullah Jakarta. Sebagai ujung tombak organisasi di level program studi, rayon ini mengawal dinamika intelektual, advokasi mahasiswa, dan pembentukan karakter kader yang berhaluan Islam Ahlussunnah wal Jama'ah (Aswaja).</p></div>
+
+<h2>Sejarah Singkat</h2>
 <div class="grid">
-<div class="card"><h3>Visi</h3><p><em>[Isi visi rayon]</em></p></div>
-<div class="card"><h3>Misi</h3><p><em>[Isi misi rayon]</em></p></div>
+<div class="card"><span class="tag">1960</span><h3>Lahirnya PMII Cabang Ciputat</h3><p>PMII dideklarasikan di Surabaya pada 17 April 1960. Tak lama kemudian, mahasiswa Nahdliyin di Akademi Dinas Ilmu Agama (ADIA), cikal bakal IAIN hingga UIN Syarif Hidayatullah Jakarta, mendirikan PMII Cabang Ciputat. PMII menjadi organisasi kemahasiswaan ekstra-kampus pertama yang tumbuh di Ciputat.</p></div>
+<div class="card"><span class="tag">Komisariat</span><h3>Terbentuknya KOMFAKTAR</h3><p>Seiring bertambahnya mahasiswa dan pemekaran fakultas, kaderisasi PMII dibagi ke tingkat fakultas melalui Pengurus Komisariat. Di FITK, wadah ini dikenal sebagai PK PMII KOMFAKTAR yang menaungi berbagai jurusan kependidikan.</p></div>
+<div class="card"><span class="tag">Rayon</span><h3>Lahirnya Rayon PBSI</h3><p>Untuk mengoptimalkan pendampingan akademik, rekrutmen anggota baru, dan advokasi kebijakan di tingkat jurusan, KOMFAKTAR memekarkan gerakannya ke level program studi. Salah satunya adalah Pengurus Rayon PMII Jurusan Pendidikan Bahasa dan Sastra Indonesia.</p></div>
 </div>
+
+<h2>Identitas Gerakan</h2>
+<div class="card"><p class="bd">Kader Rayon PBSI memadukan Nilai Dasar Pergerakan (NDP) PMII dan paradigma kritis dengan tradisi literasi, kajian kebudayaan, dan kritik sastra. Hal ini hidup dalam ruang dialektika rutin, seperti forum diskusi sastra dan kebudayaan serta ruang ekspresi "Kami Bersajak", yang memandang bahasa dan karya sastra bukan sekadar estetika, melainkan alat kesadaran sosial dan kemanusiaan.</p></div>
+
+<h2>Tujuan PMII</h2>
+<div class="card"><p class="bd">Terbentuknya pribadi muslim Indonesia yang bertakwa kepada Allah Swt, berbudi luhur, berilmu, cakap, dan bertanggung jawab dalam mengamalkan ilmunya serta berkomitmen memperjuangkan cita-cita kemerdekaan Indonesia.</p></div>
+
+<h2>Visi dan Misi</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><h3>Visi</h3><p class="bd">Menjadi basis kaderisasi yang melahirkan kader PMII berkarakter Aswaja, literat, kritis, dan berkebudayaan, serta berkhidmat bagi pendidikan, bahasa, dan sastra Indonesia.</p></div>
+<div class="card"><h3>Misi</h3><ol class="nm bd">
+<li>Menyelenggarakan kaderisasi berkelanjutan yang berlandaskan NDP dan nilai-nilai Aswaja.</li>
+<li>Menghidupkan budaya literasi melalui diskusi, kajian, penulisan, dan kritik sastra.</li>
+<li>Menjadikan bahasa dan sastra sebagai alat kesadaran sosial dan kemanusiaan lewat kajian kebudayaan dan ruang ekspresi sastra.</li>
+<li>Mendampingi pengembangan akademik kader dan mengadvokasi kepentingan mahasiswa PBSI.</li>
+<li>Memperkuat peran KOPRI dalam kaderisasi, kajian gender, dan pemberdayaan kader putri.</li>
+<li>Menyediakan wadah karya dan tulisan bagi kader dan mahasiswa melalui Warta dan Cipta Karya.</li>
+<li>Mengabdi bagi masyarakat dan bangsa dengan ilmu dan keterampilan kependidikan.</li>
+</ol></div>
+</div>
+
 <h2>Struktur Pengurus</h2><p class="meta" style="margin-top:-6px">Masa Khidmat 2026-2027 · Komisariat Fakultas Ilmu Tarbiyah dan Keguruan · Cabang Ciputat</p><div class="tree" id="tree"><p class="note">Memuat…</p></div>
 <div id="pgadm"></div>
 </section>
@@ -129,14 +155,14 @@ header{transition:box-shadow .25s}header.sc{box-shadow:0 4px 18px rgba(0,0,0,.12
 
 <section class="view" id="kirim">
 <h2 style="margin-top:0">Kirim Tulisan</h2>
-<p style="color:var(--mut)">Terbuka untuk siapa saja, tanpa akun. Tulisan akan dikurasi tim redaksi sebelum terbit.</p>
+<p style="color:var(--mut)">Terbuka untuk siapa saja, tanpa akun. Semua kolom wajib diisi. Tulisan akan dikurasi tim redaksi sebelum terbit.</p>
 <div class="card">
-<input id="k_nama" placeholder="Nama" maxlength="80">
-<input id="k_asal" placeholder="Asal Komisariat / Rayon" maxlength="100">
-<input id="k_judul" placeholder="Judul tulisan" maxlength="150">
+<input id="k_nama" placeholder="Nama *" maxlength="80">
+<input id="k_asal" placeholder="Asal Komisariat / Rayon *" maxlength="100">
+<input id="k_judul" placeholder="Judul tulisan *" maxlength="150">
 <select id="k_rubrik"></select>
-<label class="note" for="k_img" style="display:block;margin:0 0 4px">Gambar pendukung (opsional, JPG/PNG/WebP, maks 3 MB)</label><input id="k_img" type="file" accept="image/jpeg,image/png,image/webp">
-<textarea id="k_isi" rows="12" placeholder="Isi tulisan (pisahkan paragraf dengan baris kosong)"></textarea>
+<label class="note" for="k_img" style="display:block;margin:0 0 4px">Gambar pendukung (wajib, JPG/PNG/WebP, maks 3 MB)</label><input id="k_img" type="file" accept="image/jpeg,image/png,image/webp"><img id="k_prev" alt="" style="display:none;max-width:100%;max-height:220px;border-radius:10px;margin:0 0 10px">
+<textarea id="k_isi" rows="12" placeholder="Isi tulisan * (pisahkan paragraf dengan baris kosong, minimal 100 karakter)"></textarea>
 <input id="k_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <button class="btn" id="k_send">Kirim untuk Dikurasi</button>
 <p id="k_msg" class="note"></p>
@@ -179,19 +205,22 @@ if(f&&f!="Semua")q=q.eq("rubrik",f);if(lim)q=q.limit(lim);
 q.then(function(r){el.innerHTML=r.error?'<p class="note">Gagal memuat warta.</p>':(r.data.length?r.data.map(card).join(""):'<p class="note">Belum ada tulisan terbit.</p>')})}
 function warta(){$("chips").innerHTML=["Semua"].concat(RUB).map(function(c){return '<button class="'+(c==cur?"on":"")+'" data-c="'+c+'">'+c+'</button>'}).join("");list($("news"),cur)}
 $("chips").addEventListener("click",function(e){var c=e.target.getAttribute("data-c");if(c){cur=c;warta()}});
-$("k_rubrik").innerHTML='<option value="">Pilih rubrik…</option>'+RUB.map(function(r){return '<option>'+r+'</option>'}).join("");
+$("k_rubrik").innerHTML='<option value="">Pilih rubrik *</option>'+RUB.map(function(r){return '<option>'+r+'</option>'}).join("");
 $("k_send").onclick=function(){var m=$("k_msg"),f=$("k_img").files[0],v={nama_penulis:$("k_nama").value.trim(),asal:$("k_asal").value.trim(),judul:$("k_judul").value.trim(),rubrik:$("k_rubrik").value,isi:$("k_isi").value.trim()};
 if($("k_hp").value)return;
-if(!v.nama_penulis||!v.asal||v.judul.length<5||!v.rubrik||v.isi.length<100){m.textContent="Lengkapi semua kolom. Isi tulisan minimal 100 karakter.";return}
+var bad=[["k_nama",v.nama_penulis.length<2],["k_asal",v.asal.length<2],["k_judul",v.judul.length<5],["k_rubrik",!v.rubrik],["k_isi",v.isi.length<100],["k_img",!f]];
+var miss=bad.filter(function(x){return x[1]});bad.forEach(function(x){$(x[0]).classList.toggle("err",x[1])});
+if(miss.length){m.textContent=!f&&miss.length==1?"Unggah gambar pendukung terlebih dahulu.":"Semua kolom wajib diisi (judul minimal 5 karakter, isi tulisan minimal 100 karakter, dan gambar).";$(miss[0][0]).scrollIntoView({block:"center",behavior:"smooth"});return}
 if(f&&f.size>3145728){m.textContent="Gambar maksimal 3 MB.";return}
 if(f&&["image/jpeg","image/png","image/webp"].indexOf(f.type)<0){m.textContent="Gambar harus JPG, PNG, atau WebP.";return}
 $("k_send").disabled=true;m.textContent="Mengirim…";
 function save(){sb.from("warta").insert(v).then(function(r){$("k_send").disabled=false;
 if(r.error){m.textContent="Gagal mengirim. Coba lagi nanti.";return}
-m.textContent="Terima kasih! Tulisanmu masuk antrean kurasi.";["k_nama","k_asal","k_judul","k_isi","k_img"].forEach(function(i){$(i).value=""})})}
-if(!f)return save();
+m.textContent="Terima kasih! Tulisanmu masuk antrean kurasi.";["k_nama","k_asal","k_judul","k_isi","k_img","k_rubrik"].forEach(function(i){$(i).value=""});$("k_prev").style.display="none"})}
 v.gambar_path=Date.now()+"-"+Math.random().toString(36).slice(2,10)+"."+f.type.split("/")[1];
 sb.storage.from("warta").upload(v.gambar_path,f,{contentType:f.type}).then(function(u){if(u.error){$("k_send").disabled=false;m.textContent="Gagal mengunggah gambar.";return}save()})};
+["k_nama","k_asal","k_judul","k_rubrik","k_isi","k_img"].forEach(function(i){$(i).addEventListener("input",function(){this.classList.remove("err")});$(i).addEventListener("change",function(){this.classList.remove("err")})});
+$("k_img").addEventListener("change",function(){var f=this.files[0],v=$("k_prev");if(f&&f.type.indexOf("image/")==0){v.src=URL.createObjectURL(f);v.style.display="block"}else v.style.display="none"});
 function side(el,title,arr){el.innerHTML='<h3 class="sh">'+title+'</h3>'+(arr.length?arr.map(function(n){return '<a class="si" href="#baca-'+esc(n.slug)+'">'+(n.gambar_path?'<img loading="lazy" alt="" src="'+ea(sb.storage.from("warta").getPublicUrl(n.gambar_path).data.publicUrl)+'">':"")+'<span><b>'+esc(n.judul)+'</b><small>'+esc(n.rubrik)+' · '+tgl(n.published_at)+'</small></span></a>'}).join(""):'<p class="note">Belum ada.</p>')}
 function art(slug){var a=$("art");a.innerHTML='<p class="note">Memuat…</p>';$("sl").innerHTML=$("sr").innerHTML="";
 Promise.all([sb.from("warta").select("*").eq("slug",slug).maybeSingle(),sb.from("warta").select("slug,judul,rubrik,published_at,gambar_path").eq("status","terbit").neq("slug",slug).order("published_at",{ascending:false}).limit(14)]).then(function(x){var n=x[0].data,o=x[1].data||[];
