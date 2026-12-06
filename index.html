@@ -35,7 +35,7 @@ h2{font-size:24px;margin:34px 0 12px}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent);padding:2px 10px;border-radius:99px;margin-bottom:8px}
 .thumb{height:130px;border-radius:10px;margin-bottom:12px;background:linear-gradient(135deg,var(--pri),#2a63c9);display:grid;place-items:center;color:#fff;font-size:34px}
 .gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-.gal div{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:10px;font-size:14px}
+.gal figure{margin:0;background:var(--surf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.gal figcaption{padding:10px 12px;font-size:14px;color:var(--mut)}.gal .chips{padding:0 12px 12px;margin:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .chips button{border:1px solid var(--bd);background:var(--surf);color:var(--tx);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:14px}
 .chips button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
@@ -92,8 +92,8 @@ select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10p
 
 <section class="view" id="galeri">
 <h2 style="margin-top:0">Galeri</h2>
+<div id="galadm"></div>
 <div class="gal" id="gal"></div>
-<p class="note">Kotak warna ini adalah placeholder. Ganti dengan foto kegiatan rayon.</p>
 </section>
 
 <section class="view" id="warta">
@@ -185,17 +185,33 @@ if(s){kst=s;kurasi();return}
 if(!a)return;var id=t.parentNode.getAttribute("data-id");
 if(a=="hapus"){if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin hapus?";return}sb.from("warta").delete().eq("id",id).then(kurasi)}
 else sb.from("warta").update({status:a}).eq("id",id).then(kurasi)});
+function ea(t){return esc(t).replace(/"/g,"&quot;")}
+function isKur(cb){sb.auth.getSession().then(function(s){if(!s.data.session)return cb(false);sb.from("kurator").select("user_id").maybeSingle().then(function(r){cb(!!r.data)})})}
+function galeri(){var g=$("gal");g.innerHTML='<p class="note">Memuat…</p>';
+isKur(function(k){
+$("galadm").innerHTML=k?'<div class="card" style="margin-bottom:16px"><h3>Tambah Foto</h3><input id="g_f" type="file" accept="image/jpeg,image/png,image/webp"><textarea id="g_d" rows="2" maxlength="300" placeholder="Deskripsi foto"></textarea><button class="btn" id="g_b">Unggah</button><p id="g_m" class="note"></p></div>':"";
+if(k)$("g_b").onclick=function(){var f=$("g_f").files[0],m=$("g_m");
+if(!f){m.textContent="Pilih foto dulu.";return}if(f.size>5242880){m.textContent="Ukuran maksimal 5 MB.";return}
+var path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+(f.type.split("/")[1]||"jpg");$("g_b").disabled=true;m.textContent="Mengunggah…";
+sb.storage.from("galeri").upload(path,f,{contentType:f.type}).then(function(u){
+if(u.error){$("g_b").disabled=false;m.textContent="Gagal mengunggah foto.";return}
+sb.from("galeri").insert({foto_path:path,deskripsi:$("g_d").value.trim()}).then(function(r){$("g_b").disabled=false;
+if(r.error){sb.storage.from("galeri").remove([path]);m.textContent="Gagal menyimpan data foto.";return}galeri()})})};
+sb.from("galeri").select("*").order("created_at",{ascending:false}).then(function(r){
+if(r.error){g.innerHTML='<p class="note">Gagal memuat galeri.</p>';return}
+g.innerHTML=r.data.length?r.data.map(function(x){var u=sb.storage.from("galeri").getPublicUrl(x.foto_path).data.publicUrl;
+return '<figure><img loading="lazy" src="'+ea(u)+'" alt="'+ea(x.deskripsi||"Foto kegiatan")+'">'+(x.deskripsi?'<figcaption>'+esc(x.deskripsi)+'</figcaption>':"")+(k?'<div class="chips" data-id="'+x.id+'" data-p="'+ea(x.foto_path)+'"><button data-gd="1">Hapus</button></div>':"")+'</figure>'}).join(""):'<p class="note">Belum ada foto.</p>'})})}
+$("gal").addEventListener("click",function(e){var t=e.target;if(!t.getAttribute("data-gd"))return;
+if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin hapus?";return}
+var c=t.parentNode;sb.from("galeri").delete().eq("id",c.getAttribute("data-id")).then(function(){sb.storage.from("galeri").remove([c.getAttribute("data-p")]);galeri()})});
 var ids=["beranda","tentang","galeri","warta","kirim","kurasi","kontak"];
-var cols=["#0a3d91","#2a63c9","#b58900","#12306b","#3b7a57","#8a5a00"],g="";
-for(var i=1;i<=8;i++)g+='<div style="background:'+cols[i%6]+'">Foto kegiatan '+i+'</div>';
-$("gal").innerHTML=g;
 $("send").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent("Halo PMII Rayon PBSI, saya "+$("nm").value+". "+$("ms").value),"_blank")};
 function route(){var h=(location.hash||"#beranda").slice(1),v=h;
 if(h.indexOf("baca-")==0){v="baca";art(h.slice(5))}else if(ids.indexOf(h)<0)v=h="beranda";
 ["beranda","tentang","galeri","warta","baca","kirim","kurasi","kontak"].forEach(function(i){$(i).classList.toggle("on",i==v)});
 var nv=(v=="baca"||v=="kirim")?"warta":v;
 document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+nv)});
-if(v=="beranda")list($("homeNews"),"Semua",3);if(v=="warta")warta();if(v=="kurasi")kurasi();window.scrollTo(0,0)}
+if(v=="beranda")list($("homeNews"),"Semua",3);if(v=="warta")warta();if(v=="galeri")galeri();if(v=="kurasi")kurasi();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
