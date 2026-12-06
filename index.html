@@ -46,6 +46,18 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:22px 18px;borde
 .meta{font-size:13px!important;color:var(--mut)}
 select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin-bottom:10px}
 .art{max-width:700px;margin:auto;background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:24px}.art h1{font-size:30px;line-height:1.25;margin:8px 0}.art p{margin:0 0 1em}
+.sub{font-size:18px;margin:26px 0 12px;color:var(--pri)}.role{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.pr h3{margin:4px 0 0}.kp{font-weight:700;margin:0 0 10px!important;color:var(--tx)!important}.nm{margin:6px 0 0;padding-left:20px;color:var(--mut);font-size:15px}.nm li{margin-bottom:3px}
+.tree{display:flex;flex-direction:column;align-items:center;margin-top:20px}
+.lv{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:26px;width:100%}
+.lv::before{content:"";position:absolute;top:0;left:50%;height:26px;border-left:2px solid var(--pri)}
+.lv.top{padding-top:0}.lv.top::before{display:none}
+.nd{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px 20px;font-weight:700;text-align:center;min-width:170px}
+.lv.top .nd{background:var(--pri);color:#fff;border-color:var(--pri)}
+.lv.biro .nd{min-width:150px;max-width:200px;font-size:14px;border-bottom:3px solid var(--acc)}
+.bso{width:100%;margin-top:18px;padding-top:18px;border-top:2px dashed var(--bd)}
+.bso .lv::before{border-left:2px dashed var(--pri)}
+.bso .nd{border:2px dashed var(--pri);border-bottom:2px dashed var(--pri)}
+.tt{display:block;font-weight:700}.pp{display:flex;align-items:center;gap:8px;text-align:left;margin-top:8px}.pp img,.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}.av{display:grid;place-items:center;background:var(--acc);color:#1b1b1b;font-weight:700}.pp small{display:block;font-weight:400;opacity:.75;font-size:12px}.pp b{font-size:14px;font-weight:600}.pp .x{margin-left:auto;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer;font-size:12px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -82,12 +94,8 @@ select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10p
 <div class="card"><h3>Visi</h3><p><em>[Isi visi rayon]</em></p></div>
 <div class="card"><h3>Misi</h3><p><em>[Isi misi rayon]</em></p></div>
 </div>
-<h2>Pengurus</h2>
-<div class="grid">
-<div class="card"><h3>Ketua Rayon</h3><p>[Nama]</p></div>
-<div class="card"><h3>Sekretaris</h3><p>[Nama]</p></div>
-<div class="card"><h3>Bendahara</h3><p>[Nama]</p></div>
-</div>
+<h2>Struktur Pengurus</h2><p class="meta" style="margin-top:-6px">Masa Khidmat 2026-2027 · Komisariat Fakultas Ilmu Tarbiyah dan Keguruan · Cabang Ciputat</p><div class="tree" id="tree"><p class="note">Memuat…</p></div>
+<div id="pgadm"></div>
 </section>
 
 <section class="view" id="galeri">
@@ -204,6 +212,31 @@ return '<figure><img loading="lazy" src="'+ea(u)+'" alt="'+ea(x.deskripsi||"Foto
 $("gal").addEventListener("click",function(e){var t=e.target;if(!t.getAttribute("data-gd"))return;
 if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin hapus?";return}
 var c=t.parentNode;sb.from("galeri").delete().eq("id",c.getAttribute("data-id")).then(function(){sb.storage.from("galeri").remove([c.getAttribute("data-p")]);galeri()})});
+var UNITS=["BPH","Biro Kaderisasi","Biro Penelitian dan Pengembangan","Biro Keagamaan","Biro Data dan Informasi","Biro Ekonomi Kreatif","BSO KOPRI"],BPHR=["Ketua","Wakil Ketua","Sekretaris","Wakil Sekretaris","Bendahara","Wakil Bendahara"],RANK={"Kepala Biro":0,"Ketua":0,"Sekretaris":1,"Anggota":2};
+function jab(u){return u=="BPH"?BPHR:u=="BSO KOPRI"?["Ketua","Sekretaris","Anggota"]:["Kepala Biro","Anggota"]}
+function opts(a){return a.map(function(o){return "<option>"+o+"</option>"}).join("")}
+function chip(x,k){var u=x.foto_path?sb.storage.from("pengurus").getPublicUrl(x.foto_path).data.publicUrl:"";
+return '<div class="pp">'+(u?'<img src="'+ea(u)+'" alt="'+ea(x.nama)+'">':'<span class="av">'+esc(x.nama.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(x.nama)+'</b>'+(x.unit!="BPH"?'<small>'+esc(x.jabatan)+'</small>':"")+'</div>'+(k?'<button class="x" data-pd="'+x.id+'" data-p="'+ea(x.foto_path||"")+'">Hapus</button>':"")+'</div>'}
+function pengurus(){isKur(function(k){sb.from("pengurus").select("*").order("created_at").then(function(r){
+var d=r.data||[];function by(u,j){return d.filter(function(x){return x.unit==u&&(!j||x.jabatan==j)})}
+function nd(t,ps){return '<div class="nd"><span class="tt">'+esc(t)+'</span>'+ps.map(function(x){return chip(x,k)}).join("")+'</div>'}
+function lv(a,c){return '<div class="lv '+(c||"")+'">'+a.join("")+'</div>'}
+function bn(u){return nd(u,by(u).sort(function(a,b){return RANK[a.jabatan]-RANK[b.jabatan]}))}
+function bp(i){return BPHR.slice(i,i+2).map(function(x){return nd(x,by("BPH",x))})}
+$("tree").innerHTML=lv(bp(0),"top")+lv(bp(2))+lv(bp(4))+lv(UNITS.slice(1,6).map(bn),"biro")+'<div class="bso">'+lv([bn("BSO KOPRI")])+'</div>';
+$("pgadm").innerHTML=k?'<div class="card" style="margin-top:24px;max-width:460px"><h3>Tambah Pengurus</h3><input id="p_n" placeholder="Nama" maxlength="80"><select id="p_u">'+opts(UNITS)+'</select><select id="p_j">'+opts(jab("BPH"))+'</select><input id="p_f" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn" id="p_b">Tambah</button><p id="p_m" class="note"></p></div>':"";
+if(!k)return;
+$("p_u").onchange=function(){$("p_j").innerHTML=opts(jab($("p_u").value))};
+$("p_b").onclick=function(){var n=$("p_n").value.trim(),f=$("p_f").files[0],m=$("p_m");
+if(n.length<2){m.textContent="Isi nama.";return}if(f&&f.size>3145728){m.textContent="Foto maksimal 3 MB.";return}
+var row={nama:n,unit:$("p_u").value,jabatan:$("p_j").value,foto_path:null};$("p_b").disabled=true;m.textContent="Menyimpan…";
+function save(){sb.from("pengurus").insert(row).then(function(x){$("p_b").disabled=false;if(x.error){if(row.foto_path)sb.storage.from("pengurus").remove([row.foto_path]);m.textContent="Gagal menyimpan.";return}pengurus()})}
+if(!f)return save();
+row.foto_path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+(f.type.split("/")[1]||"jpg");
+sb.storage.from("pengurus").upload(row.foto_path,f,{contentType:f.type}).then(function(u){if(u.error){$("p_b").disabled=false;m.textContent="Gagal mengunggah foto.";return}save()})}})})}
+$("tree").addEventListener("click",function(e){var t=e.target,id=t.getAttribute("data-pd");if(!id)return;
+if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin?";return}
+var path=t.getAttribute("data-p");sb.from("pengurus").delete().eq("id",id).then(function(){if(path)sb.storage.from("pengurus").remove([path]);pengurus()})});
 var ids=["beranda","tentang","galeri","warta","kirim","kurasi","kontak"];
 $("send").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent("Halo PMII Rayon PBSI, saya "+$("nm").value+". "+$("ms").value),"_blank")};
 function route(){var h=(location.hash||"#beranda").slice(1),v=h;
@@ -211,7 +244,7 @@ if(h.indexOf("baca-")==0){v="baca";art(h.slice(5))}else if(ids.indexOf(h)<0)v=h=
 ["beranda","tentang","galeri","warta","baca","kirim","kurasi","kontak"].forEach(function(i){$(i).classList.toggle("on",i==v)});
 var nv=(v=="baca"||v=="kirim")?"warta":v;
 document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+nv)});
-if(v=="beranda")list($("homeNews"),"Semua",3);if(v=="warta")warta();if(v=="galeri")galeri();if(v=="kurasi")kurasi();window.scrollTo(0,0)}
+if(v=="beranda")list($("homeNews"),"Semua",3);if(v=="warta")warta();if(v=="galeri")galeri();if(v=="tentang")pengurus();if(v=="kurasi")kurasi();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
