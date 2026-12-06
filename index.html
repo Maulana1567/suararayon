@@ -162,6 +162,9 @@ header.sc .bar{border-radius:0;box-shadow:none;background:transparent;-webkit-ba
 #struktur .phero{padding-bottom:56px}
 #struktur .phero+.w{margin-top:0;padding-top:34px}
 #struktur .lv.top .nd{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 6px 20px rgba(10,61,145,.2)}
+.ah{position:static}.rd .th.ai{width:100%;height:auto;aspect-ratio:auto;object-fit:cover}
+.ah .bl{margin:12px 0 4px}
+.si small{display:block;line-height:1.4;margin-top:3px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 </head>
@@ -323,7 +326,7 @@ function side(el,title,arr){el.innerHTML='<h3 class="sh">'+title+'</h3>'+(arr.le
 function art(slug){var a=$("art");a.innerHTML='<p class="note">Memuat…</p>';$("sl").innerHTML=$("sr").innerHTML="";
 Promise.all([sb.from("warta").select("*").eq("slug",slug).maybeSingle(),sb.from("warta").select("slug,judul,rubrik,published_at,gambar_path").eq("status","terbit").neq("slug",slug).order("published_at",{ascending:false}).limit(14)]).then(function(x){var n=x[0].data,o=x[1].data||[];
 if(!n){a.innerHTML="<h2>Tulisan tidak ditemukan</h2>";return}
-a.innerHTML=(n.status!="terbit"?'<p class="tag">Pratinjau kurator · '+esc(n.status)+'</p>':"")+'<header class="ah"><span class="rb">'+esc(n.rubrik)+'</span><h1>'+esc(n.judul)+'</h1><p class="meta">'+tgl(n.published_at||n.created_at)+'</p><div class="bl">'+(n.foto_pengirim_path?'<img alt="" src="'+ea(sb.storage.from("warta").getPublicUrl(n.foto_pengirim_path).data.publicUrl)+'">':'<span class="av">'+esc(n.nama_penulis.charAt(0).toUpperCase())+'</span>')+'<div><small>Pengirim</small><b>'+esc(n.nama_penulis)+'</b><span>'+esc(n.asal)+'</span></div></div></header>'+wimg(n,"th ai")+
+a.innerHTML=(n.status!="terbit"?'<p class="tag">Pratinjau kurator · '+esc(n.status)+'</p>':"")+'<div class="ah"><span class="rb">'+esc(n.rubrik)+'</span><h1>'+esc(n.judul)+'</h1><p class="meta">'+tgl(n.published_at||n.created_at)+'</p><div class="bl">'+(n.foto_pengirim_path?'<img alt="" src="'+ea(sb.storage.from("warta").getPublicUrl(n.foto_pengirim_path).data.publicUrl)+'">':'<span class="av">'+esc(n.nama_penulis.charAt(0).toUpperCase())+'</span>')+'<div><small>Pengirim</small><b>'+esc(n.nama_penulis)+'</b><span>'+esc(n.asal)+'</span></div></div></div>'+wimg(n,"th ai")+
 n.isi.split(/\n\s*\n/).map(function(p){return "<p>"+esc(p).replace(/\n/g,"<br>")+"</p>"}).join("");
 document.title=n.judul+" · PMII Rayon PBSI";
 side($("sl"),"Warta Terbaru",o.slice(0,5));
