@@ -167,6 +167,20 @@ header.sc .bar{border-radius:0;box-shadow:none;background:transparent;-webkit-ba
 .si small{display:block;line-height:1.4;margin-top:3px}
 #kurasi .phero{padding-bottom:56px}
 #kurasi .phero+.w{margin-top:0;padding-top:34px}
+#warta .phero{padding-bottom:56px}
+#warta .phero+.w{margin-top:0;padding-top:40px}
+.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gal img{aspect-ratio:4/3;cursor:zoom-in;transition:transform .35s ease}.gal figure:hover img{transform:scale(1.03)}.gal figure{overflow:hidden}
+@media (max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(8,12,24,.93);display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 64px 20px}
+#lb.on{display:flex;animation:vin .3s ease}
+#lbi{max-width:min(92vw,1100px);max-height:64vh;border-radius:14px;object-fit:contain;box-shadow:0 10px 50px rgba(0,0,0,.5)}
+.lbx,.lbn{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.lbx:hover,.lbn:hover{background:rgba(255,255,255,.3)}
+.lbx{top:calc(env(safe-area-inset-top,0px) + 16px);right:16px}.lbn{top:50%;transform:translateY(-50%)}.lbp{left:14px}.lbq{right:14px}
+.lbu{margin-top:18px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:10px 28px;border-radius:99px;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+#lbt{color:#fff;margin:14px 0 0;text-align:center;font-size:15px;max-width:min(92vw,900px)}
+@media (max-width:700px){#lb{padding:70px 12px 20px}.lbn{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:none}.lbp{left:16px}.lbq{right:16px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 </head>
@@ -274,6 +288,7 @@ header.sc .bar{border-radius:0;box-shadow:none;background:transparent;-webkit-ba
 </main>
 <footer><div class="fg"><div class="fc"><div class="fb"><img src="logo.png" alt="">PMII Rayon PBSI</div><p>Pergerakan Mahasiswa Islam Indonesia Rayon Pendidikan Bahasa dan Sastra Indonesia, Komisariat FITK, Cabang Ciputat.</p></div><div class="fc"><h4>Kontak</h4><div id="fk"></div></div><div class="fc"><h4>Ikuti Kami</h4><div id="fi"></div></div></div><p class="cp">&copy; 2026 PMII Rayon PBSI &middot; <a href="#kurasi">Masuk Kurator</a></p></footer>
 
+<div id="lb"><button class="lbx" id="lbc" aria-label="Tutup">&times;</button><button class="lbn lbp" id="lbp" aria-label="Sebelumnya">&lsaquo;</button><img id="lbi" alt=""><button class="lbn lbq" id="lbq" aria-label="Berikutnya">&rsaquo;</button><button class="lbu" id="lbd">Unduh</button><p id="lbt"></p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var SB_URL="https://mjtlsmmbeaywphvsgncs.supabase.co",SB_KEY="sb_publishable_tnOsXBLtYYTuFrlO0ftkQg_7ngsyLpP";
@@ -352,6 +367,16 @@ if(a=="hapus"){if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin hapus?";ret
 else sb.from("warta").update({status:a}).eq("id",id).then(kurasi)});
 function ea(t){return esc(t).replace(/"/g,"&quot;")}
 function isKur(cb){sb.auth.getSession().then(function(s){if(!s.data.session)return cb(false);sb.from("kurator").select("user_id").maybeSingle().then(function(r){cb(!!r.data)})})}
+var GL=[],li=0;
+function lbShow(i){if(!GL.length)return;li=(i+GL.length)%GL.length;var g=GL[li];$("lbi").src=g.u;$("lbi").alt=g.d;$("lbt").textContent="Foto "+(li+1)+" dari "+GL.length+(g.d?" \u00b7 "+g.d:"")}
+function openLb(i){lbShow(i);$("lb").classList.add("on");document.body.style.overflow="hidden"}
+function closeLb(){$("lb").classList.remove("on");document.body.style.overflow="";$("lbi").removeAttribute("src")}
+$("lbc").onclick=closeLb;$("lbp").onclick=function(){lbShow(li-1)};$("lbq").onclick=function(){lbShow(li+1)};
+$("lb").addEventListener("click",function(e){if(e.target==this)closeLb()});
+document.addEventListener("keydown",function(e){if(!$("lb").classList.contains("on"))return;if(e.key=="Escape")closeLb();if(e.key=="ArrowLeft")lbShow(li-1);if(e.key=="ArrowRight")lbShow(li+1)});
+var lx=0;$("lb").addEventListener("touchstart",function(e){lx=e.touches[0].clientX},{passive:true});
+$("lb").addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-lx;if(Math.abs(d)>50)lbShow(d<0?li+1:li-1)},{passive:true});
+$("lbd").onclick=function(){var g=GL[li];if(!g)return;fetch(g.u).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=g.p||"foto";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}).catch(function(){window.open(g.u,"_blank")})};
 function galeri(){var g=$("gal");g.innerHTML='<p class="note">Memuat…</p>';
 isKur(function(k){
 $("galadm").innerHTML=k?'<div class="card" style="margin-bottom:16px"><h3>Tambah Foto</h3><input id="g_f" type="file" accept="image/jpeg,image/png,image/webp"><textarea id="g_d" rows="2" maxlength="300" placeholder="Deskripsi foto"></textarea><button class="btn" id="g_b">Unggah</button><p id="g_m" class="note"></p></div>':"";
@@ -364,9 +389,9 @@ sb.from("galeri").insert({foto_path:path,deskripsi:$("g_d").value.trim()}).then(
 if(r.error){sb.storage.from("galeri").remove([path]);m.textContent="Gagal menyimpan data foto.";return}galeri()})})};
 sb.from("galeri").select("*").order("created_at",{ascending:false}).then(function(r){
 if(r.error){g.innerHTML='<p class="note">Gagal memuat galeri.</p>';return}
-g.innerHTML=r.data.length?r.data.map(function(x){var u=sb.storage.from("galeri").getPublicUrl(x.foto_path).data.publicUrl;
-return '<figure><img loading="lazy" src="'+ea(u)+'" alt="'+ea(x.deskripsi||"Foto kegiatan")+'">'+(x.deskripsi?'<figcaption>'+esc(x.deskripsi)+'</figcaption>':"")+(k?'<div class="chips" data-id="'+x.id+'" data-p="'+ea(x.foto_path)+'"><button data-gd="1">Hapus</button></div>':"")+'</figure>'}).join(""):'<p class="note">Belum ada foto.</p>'})})}
-$("gal").addEventListener("click",function(e){var t=e.target;if(!t.getAttribute("data-gd"))return;
+GL=[];g.innerHTML=r.data.length?r.data.map(function(x,i){var u=sb.storage.from("galeri").getPublicUrl(x.foto_path).data.publicUrl;GL[i]={u:u,d:x.deskripsi||"",p:x.foto_path};
+return '<figure><img data-i="'+i+'" loading="lazy" src="'+ea(u)+'" alt="'+ea(x.deskripsi||"Foto kegiatan")+'">'+(x.deskripsi?'<figcaption>'+esc(x.deskripsi)+'</figcaption>':"")+(k?'<div class="chips" data-id="'+x.id+'" data-p="'+ea(x.foto_path)+'"><button data-gd="1">Hapus</button></div>':"")+'</figure>'}).join(""):'<p class="note">Belum ada foto.</p>'})})}
+$("gal").addEventListener("click",function(e){var t=e.target;if(t.tagName=="IMG"&&t.hasAttribute("data-i")){openLb(+t.getAttribute("data-i"));return}if(!t.getAttribute("data-gd"))return;
 if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Yakin hapus?";return}
 var c=t.parentNode;sb.from("galeri").delete().eq("id",c.getAttribute("data-id")).then(function(){sb.storage.from("galeri").remove([c.getAttribute("data-p")]);galeri()})});
 var UNITS=["BPH","Biro Kaderisasi","Biro Penelitian dan Pengembangan","Biro Keagamaan","Biro Data dan Informasi","Biro Ekonomi Kreatif","BSO KOPRI"],BPHR=["Ketua","Wakil Ketua","Sekretaris","Wakil Sekretaris","Bendahara","Wakil Bendahara"],RANK={"Kepala Biro":0,"Ketua":0,"Sekretaris":1,"Anggota":2};
@@ -412,7 +437,7 @@ sb.from("pengaturan").upsert(KEYS.map(function(x){return{kunci:x,nilai:$("c_"+x)
 if(u.error){$("c_b").disabled=false;$("c_m").textContent="Gagal menyimpan.";return}kflash="Tersimpan.";kontak()})}})})}
 var ids=["beranda","tentang","struktur","galeri","warta","kirim","kurasi","kontak"];
 $("send").onclick=function(){window.open("https://wa.me/"+waNum(kon.wa)+"?text="+encodeURIComponent("Halo PMII Rayon PBSI, saya "+$("nm").value+". "+$("ms").value),"_blank")};
-function route(){var h=(location.hash||"#beranda").slice(1),v=h;
+function route(){closeLb();var h=(location.hash||"#beranda").slice(1),v=h;
 if(h.indexOf("baca-")==0){v="baca";art(h.slice(5))}else if(ids.indexOf(h)<0)v=h="beranda";
 ["beranda","tentang","struktur","galeri","warta","baca","kirim","kurasi","kontak"].forEach(function(i){$(i).classList.toggle("on",i==v)});
 var nv=(v=="baca"||v=="kirim")?"warta":v;
