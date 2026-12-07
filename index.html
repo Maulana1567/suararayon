@@ -278,7 +278,7 @@ header.sc .bar{border-radius:0;box-shadow:none;background:transparent;-webkit-ba
 <script>
 var SB_URL="https://mjtlsmmbeaywphvsgncs.supabase.co",SB_KEY="sb_publishable_tnOsXBLtYYTuFrlO0ftkQg_7ngsyLpP";
 var sb=supabase.createClient(SB_URL,SB_KEY),$=function(i){return document.getElementById(i)};
-var RUB=["Isu Pendidikan","Hukum","Ke-PMII-an","Sastra","Cipta Karya","Seputar KOPRI"],cur="Semua";
+var RUB=["Isu Pendidikan","Linguistik","Ke-PMII-an","Sastra","Cipta Karya","Seputar KOPRI"],cur="Semua";
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function tgl(d){return d?new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"-"}
 function wimg(n,c){return n.gambar_path?'<img class="'+(c||"th")+'" loading="lazy" src="'+ea(sb.storage.from("warta").getPublicUrl(n.gambar_path).data.publicUrl)+'" alt="">':""}
